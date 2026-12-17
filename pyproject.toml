@@ -1,0 +1,11 @@
+[project]
+name = "proto-fund"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi[standard]>=0.168.1",
+    "mstarpy>=11.1.2",
+]
+
+[tool.fastapi]
+entrypoint = "app.main:app"
