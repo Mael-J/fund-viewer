@@ -9,3 +9,6 @@ dependencies = [
 
 [tool.fastapi]
 entrypoint = "app.main:app"
+
+[tool.uv.sources]
+mstarpy = { git = "https://github.com/Mael-J/mstarpy.git" }

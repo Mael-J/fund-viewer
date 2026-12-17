@@ -12,7 +12,7 @@ class FundService:
             session=self.session
         )
 
-        return {"fund_name": fund.name}
+        return {"fund_name": fund.name, "fund_code": fund.code, "fund_isin": fund.isin}
 
     def get_fund_allocation_map(self, fund_name: str):
         """Get the allocation map of the fund."""
@@ -112,6 +112,7 @@ class FundService:
         )
 
         return fund.distribution("annual")
+    
     def get_fund_download_document(self, fund_name: str, lang: str, doc_type: str, doc_lang: str):
         """Download a document related to the fund."""
         fund = ms.Funds(
@@ -211,7 +212,7 @@ class FundService:
 
         return fund.fixedIncomeStyleBoxHistory()
 
-    def get_fund_fund_document_information(self, fund_name: str, language: str = "fr"):
+    def get_fund_document_information(self, fund_name: str, language: str = "fr"):
         """Get the document information of the fund."""
         fund = ms.Funds(
             fund_name,
@@ -371,6 +372,7 @@ class FundService:
         )
 
         return fund.nav(start_date, end_date)
+    
     def get_fund_other_fee(self, fund_name: str):
         """Get the other fee of the fund."""
         fund = ms.Funds(
@@ -443,6 +445,7 @@ class FundService:
         )
 
         return fund.performanceTable()
+    
     def get_fund_position(self, fund_name: str):
         """Get the position of the fund."""
         fund = ms.Funds(
@@ -451,6 +454,7 @@ class FundService:
         )
 
         return fund.position()
+    
     def get_fund_product_involvement(self, fund_name: str):
         """Get the product involvement of the fund."""
         fund = ms.Funds(
@@ -459,6 +463,7 @@ class FundService:
         )
 
         return fund.productInvolvement()
+    
     def get_fund_proxy_voting_management(self, fund_name: str):
         """Get the proxy voting management of the fund."""
         fund = ms.Funds(
