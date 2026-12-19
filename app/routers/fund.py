@@ -443,7 +443,8 @@ async def get_fund_fee_level(
             summary="Get fund fee MIFID",
             description="Retrieve fund fee MIFID from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund fee MIFID returned by Morningstar"
+            response_description="Fund fee MIFID returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_fee_mifid(
     code: str,
@@ -451,13 +452,17 @@ async def get_fund_fee_mifid(
 ):
     service = FundService(session)
 
-    return service.get_fund_fee_mifid(code)
+    try:
+        return service.get_fund_fee_mifid(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-financial-metrics/{code}",
             summary="Get fund financial metrics",
             description="Retrieve fund financial metrics from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund financial metrics returned by Morningstar"
+            response_description="Fund financial metrics returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_financial_metrics(
     code: str,
@@ -465,13 +470,17 @@ async def get_fund_financial_metrics(
 ):
     service = FundService(session)
 
-    return service.get_fund_financial_metrics(code)
+    try:
+        return service.get_fund_financial_metrics(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-fixed-income-style/{code}",
             summary="Get fund fixed income style",
             description="Retrieve fund fixed income style from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund fixed income style returned by Morningstar"
+            response_description="Fund fixed income style returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_fixed_income_style(
     code: str,
@@ -479,13 +488,17 @@ async def get_fund_fixed_income_style(
 ):
     service = FundService(session)
 
-    return service.get_fund_fixed_income_style(code)
+    try:
+        return service.get_fund_fixed_income_style(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-fixed-income-style-box-history/{code}",
             summary="Get fund fixed income style box history",
             description="Retrieve fund fixed income style box history from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund fixed income style box history returned by Morningstar"
+            response_description="Fund fixed income style box history returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_fixed_income_style_box_history(
     code: str,
@@ -493,13 +506,17 @@ async def get_fund_fixed_income_style_box_history(
 ):
     service = FundService(session)
 
-    return service.get_fund_fixed_income_style_box_history(code)
+    try:
+        return service.get_fund_fixed_income_style_box_history(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-document-information/{code}",
             summary="Get fund document information",
             description="Retrieve fund document information from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund document information returned by Morningstar"
+            response_description="Fund document information returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_document_information(
     code: str,
@@ -508,13 +525,17 @@ async def get_fund_document_information(
 ):
     service = FundService(session)
 
-    return service.get_fund_document_information(code, language)
+    try:
+        return service.get_fund_document_information(code, language)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-graph-data/{code}",
             summary="Get fund graph data",
             description="Retrieve fund graph data from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund graph data returned by Morningstar"
+            response_description="Fund graph data returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_graph_data(
     code: str,
@@ -522,13 +543,17 @@ async def get_fund_graph_data(
 ):
     service = FundService(session)
 
-    return service.get_fund_graph_data(code)
+    try:
+        return service.get_fund_graph_data(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-historical-data/{code}",
             summary="Get fund historical data",
             description="Retrieve fund historical data from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund historical data returned by Morningstar"
+            response_description="Fund historical data returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_historical_data(
     code: str,
@@ -536,12 +561,16 @@ async def get_fund_historical_data(
 ):
     service = FundService(session)
 
-    return service.get_fund_historical_data(code)
+    try:
+        return service.get_fund_historical_data(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 @router.get("/fund-historical-expenses/{code}",
             summary="Get fund historical expenses",
             description="Retrieve fund historical expenses from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund historical expenses returned by Morningstar"
+            response_description="Fund historical expenses returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_historical_expenses(
     code: str,
@@ -549,13 +578,17 @@ async def get_fund_historical_expenses(
 ):
     service = FundService(session)
 
-    return service.get_fund_historical_expenses(code)
+    try:
+        return service.get_fund_historical_expenses(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-historical-rating/{code}",
             summary="Get fund historical rating",
             description="Retrieve fund historical rating from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund historical rating returned by Morningstar"
+            response_description="Fund historical rating returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_historical_rating(
     code: str,
@@ -563,7 +596,10 @@ async def get_fund_historical_rating(
 ):
     service = FundService(session)
 
-    return service.get_fund_historical_rating(code)
+    try:
+        return service.get_fund_historical_rating(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 
 
@@ -571,7 +607,8 @@ async def get_fund_historical_rating(
             summary="Get fund investment fee",
             description="Retrieve fund investment fee from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund investment fee returned by Morningstar"
+            response_description="Fund investment fee returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_investment_fee(
     code: str,
@@ -579,14 +616,18 @@ async def get_fund_investment_fee(
 ):
     service = FundService(session)
 
-    return service.get_fund_investment_fee(code)
+    try:
+        return service.get_fund_investment_fee(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 
 @router.get("/fund-investment-lookup/{code}",
             summary="Get fund investment lookup",
             description="Retrieve fund investment lookup from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund investment lookup returned by Morningstar"
+            response_description="Fund investment lookup returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_investment_lookup(
     code: str,
@@ -594,13 +635,17 @@ async def get_fund_investment_lookup(
 ):
     service = FundService(session)
 
-    return service.get_fund_investment_lookup(code)
+    try:
+        return service.get_fund_investment_lookup(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-investment-strategy/{code}",
             summary="Get fund investment strategy",
             description="Retrieve fund investment strategy from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund investment strategy returned by Morningstar"
+            response_description="Fund investment strategy returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_investment_strategy(
     code: str,
@@ -608,14 +653,18 @@ async def get_fund_investment_strategy(
 ):
     service = FundService(session)
 
-    return service.get_fund_investment_strategy(code)
+    try:
+        return service.get_fund_investment_strategy(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 
 @router.get("/fund-market-capitalization/{code}",
             summary="Get fund market capitalization",
             description="Retrieve fund market capitalization from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund market capitalization returned by Morningstar"
+            response_description="Fund market capitalization returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_market_capitalization(
     code: str,
@@ -623,13 +672,17 @@ async def get_fund_market_capitalization(
 ):
     service = FundService(session)
 
-    return service.get_fund_market_capitalization(code)
+    try:
+        return service.get_fund_market_capitalization(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-maturity-schedule/{code}",
             summary="Get fund maturity schedule",
             description="Retrieve fund maturity schedule from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund maturity schedule returned by Morningstar"
+            response_description="Fund maturity schedule returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_maturity_schedule(
     code: str,
@@ -637,13 +690,17 @@ async def get_fund_maturity_schedule(
 ):
     service = FundService(session)
 
-    return service.get_fund_maturity_schedule(code)
+    try:
+        return service.get_fund_maturity_schedule(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-max-draw-down/{code}",
             summary="Get fund max draw down",
             description="Retrieve fund max draw down from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund max draw down returned by Morningstar"
+            response_description="Fund max draw down returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_max_draw_down(
     code: str,
@@ -651,13 +708,17 @@ async def get_fund_max_draw_down(
 ):
     service = FundService(session)
 
-    return service.get_fund_max_draw_down(code)
+    try:
+        return service.get_fund_max_draw_down(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-medalist-comparables/{code}",
             summary="Get fund medalist comparables",
             description="Retrieve fund medalist comparables from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund medalist comparables returned by Morningstar"
+            response_description="Fund medalist comparables returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_medalist_comparables(
     code: str,
@@ -665,13 +726,17 @@ async def get_fund_medalist_comparables(
 ):
     service = FundService(session)
 
-    return service.get_fund_medalist_comparables(code)
+    try:
+        return service.get_fund_medalist_comparables(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-meta-data/{code}",
             summary="Get fund meta data",
             description="Retrieve fund meta data from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund meta data returned by Morningstar"
+            response_description="Fund meta data returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_meta_data(
     code: str,
@@ -679,13 +744,17 @@ async def get_fund_meta_data(
 ):
     service = FundService(session)
 
-    return service.get_fund_meta_data(code)
+    try:
+        return service.get_fund_meta_data(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-morningstar-analyst/{code}",
             summary="Get fund Morningstar analyst",
             description="Retrieve fund Morningstar analyst from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund Morningstar analyst returned by Morningstar"
+            response_description="Fund Morningstar analyst returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_morningstar_analyst(
     code: str,
@@ -693,13 +762,17 @@ async def get_fund_morningstar_analyst(
 ):
     service = FundService(session)
 
-    return service.get_fund_morningstar_analyst(code)
+    try:
+        return service.get_fund_morningstar_analyst(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-morningstar-opinion/{code}",
             summary="Get fund Morningstar opinion",
             description="Retrieve fund Morningstar opinion from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund Morningstar opinion returned by Morningstar"
+            response_description="Fund Morningstar opinion returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_morningstar_opinion(
     code: str,
@@ -707,13 +780,17 @@ async def get_fund_morningstar_opinion(
 ):
     service = FundService(session)
 
-    return service.get_fund_morningstar_opinion(code)
+    try:
+        return service.get_fund_morningstar_opinion(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-multi-level-fixed-income-data/{code}",
             summary="Get fund multi level fixed income data",
             description="Retrieve fund multi level fixed income data from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund multi level fixed income data returned by Morningstar"
+            response_description="Fund multi level fixed income data returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_multi_level_fixed_income_data(
     code: str,
@@ -721,14 +798,18 @@ async def get_fund_multi_level_fixed_income_data(
 ):
     service = FundService(session)
 
-    return service.get_fund_multi_level_fixed_income_data(code)
+    try:
+        return service.get_fund_multi_level_fixed_income_data(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-nav/{code}",
             summary="Get fund NAV",
             description="Retrieve fund NAV from Morningstar using the fund code.",
             tags=["Funds"],
             response_description="Fund NAV returned by Morningstar",
-            response_model=list[FundNAV]
+            response_model=list[FundNAV],
+            responses=response_405
             )
 async def get_fund_nav(
     code: str,
@@ -752,13 +833,17 @@ async def get_fund_nav(
         raise ValueError("start_date cannot be later than end_date")
 
 
-    return service.get_fund_nav(code, start_date, end_date)
+    try:
+        return service.get_fund_nav(code, start_date, end_date)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-other-fee/{code}",
             summary="Get fund other fee",
             description="Retrieve fund other fee from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund other fee returned by Morningstar"
+            response_description="Fund other fee returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_other_fee(
     code: str,
@@ -766,13 +851,17 @@ async def get_fund_other_fee(
 ):
     service = FundService(session)
 
-    return service.get_fund_other_fee(code)
+    try:
+        return service.get_fund_other_fee(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-ownership-zone/{code}",
             summary="Get fund ownership zone",
             description="Retrieve fund ownership zone from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund ownership zone returned by Morningstar"
+            response_description="Fund ownership zone returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_ownership_zone(
     code: str,
@@ -780,13 +869,17 @@ async def get_fund_ownership_zone(
 ):
     service = FundService(session)
 
-    return service.get_fund_ownership_zone(code)
+    try:
+        return service.get_fund_ownership_zone(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-parent-medal/{code}",
             summary="Get fund parent medal",
             description="Retrieve fund parent medal from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund parent medal returned by Morningstar"
+            response_description="Fund parent medal returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_parent_medal(
     code: str,
@@ -794,12 +887,16 @@ async def get_fund_parent_medal(
 ):
     service = FundService(session)
 
-    return service.get_fund_parent_medal(code)
+    try:
+        return service.get_fund_parent_medal(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 @router.get("/fund-parent-mstar-rating/{code}",
             summary="Get fund parent Morningstar rating",
             description="Retrieve fund parent Morningstar rating from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund parent Morningstar rating returned by Morningstar"
+            response_description="Fund parent Morningstar rating returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_parent_mstar_rating(
     code: str,
@@ -807,12 +904,16 @@ async def get_fund_parent_mstar_rating(
 ):
     service = FundService(session)
 
-    return service.get_fund_parent_mstar_rating(code)
+    try:
+        return service.get_fund_parent_mstar_rating(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 @router.get("/fund-parent-rating-recent-change/{code}",
             summary="Get fund parent rating recent change",
             description="Retrieve fund parent rating recent change from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund parent rating recent change returned by Morningstar"
+            response_description="Fund parent rating recent change returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_parent_rating_recent_change(
     code: str,
@@ -820,12 +921,16 @@ async def get_fund_parent_rating_recent_change(
 ):
     service = FundService(session)
 
-    return service.get_fund_parent_rating_recent_change(code)
+    try:
+        return service.get_fund_parent_rating_recent_change(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 @router.get("/fund-parent-summary/{code}",
             summary="Get fund parent summary",
             description="Retrieve fund parent summary from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund parent summary returned by Morningstar"
+            response_description="Fund parent summary returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_parent_summary(
     code: str,
@@ -833,12 +938,16 @@ async def get_fund_parent_summary(
 ):
     service = FundService(session)
 
-    return service.get_fund_parent_summary(code)
+    try:
+        return service.get_fund_parent_summary(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 @router.get("/fund-people/{code}",
             summary="Get fund people",
             description="Retrieve fund people from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund people returned by Morningstar"
+            response_description="Fund people returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_people(
     code: str,
@@ -846,13 +955,17 @@ async def get_fund_people(
 ):
     service = FundService(session)
 
-    return service.get_fund_people(code)
+    try:
+        return service.get_fund_people(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-performance-table/{code}",
             summary="Get fund performance table",
             description="Retrieve fund performance table from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund performance table returned by Morningstar"
+            response_description="Fund performance table returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_performance_table(
     code: str,
@@ -860,12 +973,16 @@ async def get_fund_performance_table(
 ):
     service = FundService(session)
 
-    return service.get_fund_performance_table(code)
+    try:
+        return service.get_fund_performance_table(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 @router.get("/fund-position/{code}",
             summary="Get fund position",
             description="Retrieve fund position from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund position returned by Morningstar"
+            response_description="Fund position returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_position(
     code: str,
@@ -873,13 +990,17 @@ async def get_fund_position(
 ):
     service = FundService(session)
 
-    return service.get_fund_position(code)
+    try:
+        return service.get_fund_position(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-product-involvement/{code}",
             summary="Get fund product involvement",
             description="Retrieve fund product involvement from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund product involvement returned by Morningstar"
+            response_description="Fund product involvement returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_product_involvement(
     code: str,
@@ -887,13 +1008,17 @@ async def get_fund_product_involvement(
 ):
     service = FundService(session)
 
-    return service.get_fund_product_involvement(code)
+    try:
+        return service.get_fund_product_involvement(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-proxy-voting-management/{code}",
             summary="Get fund proxy voting management",
             description="Retrieve fund proxy voting management from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund proxy voting management returned by Morningstar"
+            response_description="Fund proxy voting management returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_proxy_voting_management(
     code: str,
@@ -901,13 +1026,17 @@ async def get_fund_proxy_voting_management(
 ):
     service = FundService(session)
 
-    return service.get_fund_proxy_voting_management(code)
+    try:
+        return service.get_fund_proxy_voting_management(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-proxy-voting-share-holder/{code}",
             summary="Get fund proxy voting share holder",
             description="Retrieve fund proxy voting share holder from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund proxy voting share holder returned by Morningstar"
+            response_description="Fund proxy voting share holder returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_proxy_voting_share_holder(
     code: str,
@@ -915,12 +1044,16 @@ async def get_fund_proxy_voting_share_holder(
 ):
     service = FundService(session)
 
-    return service.get_fund_proxy_voting_share_holder(code)
+    try:
+        return service.get_fund_proxy_voting_share_holder(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 @router.get("/fund-quote/{code}",
             summary="Get fund quote",
             description="Retrieve fund quote from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund quote returned by Morningstar"
+            response_description="Fund quote returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_quote(
     code: str,
@@ -928,13 +1061,17 @@ async def get_fund_quote(
 ):
     service = FundService(session)
 
-    return service.get_fund_quote(code)
+    try:
+        return service.get_fund_quote(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-regional-sector/{code}",
             summary="Get fund regional sector",
             description="Retrieve fund regional sector from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund regional sector returned by Morningstar"
+            response_description="Fund regional sector returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_regional_sector(
     code: str,
@@ -942,13 +1079,17 @@ async def get_fund_regional_sector(
 ):
     service = FundService(session)
 
-    return service.get_fund_regional_sector(code)
+    try:
+        return service.get_fund_regional_sector(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-regional-sector-include-countries/{code}",
             summary="Get fund regional sector including countries",
             description="Retrieve fund regional sector including countries from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund regional sector including countries returned by Morningstar"
+            response_description="Fund regional sector including countries returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_regional_sector_include_countries(
     code: str,
@@ -956,13 +1097,17 @@ async def get_fund_regional_sector_include_countries(
 ):
     service = FundService(session)
 
-    return service.get_fund_regional_sector_include_countries(code)
+    try:
+        return service.get_fund_regional_sector_include_countries(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-risk-return-scatterplot/{code}",
             summary="Get fund risk return scatterplot",
             description="Retrieve fund risk return scatterplot from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund risk return scatterplot returned by Morningstar"
+            response_description="Fund risk return scatterplot returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_risk_return_scatterplot(
     code: str,
@@ -970,13 +1115,17 @@ async def get_fund_risk_return_scatterplot(
 ):
     service = FundService(session)
 
-    return service.get_fund_risk_return_scatterplot(code)
+    try:
+        return service.get_fund_risk_return_scatterplot(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-risk-return-summary/{code}",
             summary="Get fund risk return summary",
             description="Retrieve fund risk return summary from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund risk return summary returned by Morningstar"
+            response_description="Fund risk return summary returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_risk_return_summary(
     code: str,
@@ -984,12 +1133,16 @@ async def get_fund_risk_return_summary(
 ):
     service = FundService(session)
 
-    return service.get_fund_risk_return_summary(code)
+    try:
+        return service.get_fund_risk_return_summary(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 @router.get("/fund-risk-score/{code}",
             summary="Get fund risk score",
             description="Retrieve fund risk score from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund risk score returned by Morningstar"
+            response_description="Fund risk score returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_risk_score(
     code: str,
@@ -997,13 +1150,17 @@ async def get_fund_risk_score(
 ):
     service = FundService(session)
 
-    return service.get_fund_risk_score(code)
+    try:
+        return service.get_fund_risk_score(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-risk-volatility/{code}",
             summary="Get fund risk volatility",
             description="Retrieve fund risk volatility from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund risk volatility returned by Morningstar"
+            response_description="Fund risk volatility returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_risk_volatility(
     code: str,
@@ -1011,13 +1168,17 @@ async def get_fund_risk_volatility(
 ):
     service = FundService(session)
 
-    return service.get_fund_risk_volatility(code)
+    try:
+        return service.get_fund_risk_volatility(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-sales-fees/{code}",
             summary="Get fund sales fees",
             description="Retrieve fund sales fees from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund sales fees returned by Morningstar"
+            response_description="Fund sales fees returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_sales_fees(
     code: str,
@@ -1025,13 +1186,17 @@ async def get_fund_sales_fees(
 ):
     service = FundService(session)
 
-    return service.get_fund_sales_fees(code)
+    try:
+        return service.get_fund_sales_fees(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-sector/{code}",
             summary="Get fund sector",
             description="Retrieve fund sector from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund sector returned by Morningstar"
+            response_description="Fund sector returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_sector(
     code: str,
@@ -1039,13 +1204,17 @@ async def get_fund_sector(
 ):
     service = FundService(session)
 
-    return service.get_fund_sector(code)
+    try:
+        return service.get_fund_sector(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-snapshot/{code}",
             summary="Get fund snapshot",
             description="Retrieve fund snapshot from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund snapshot returned by Morningstar"
+            response_description="Fund snapshot returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_snapshot(
     code: str,
@@ -1053,13 +1222,17 @@ async def get_fund_snapshot(
 ):
     service = FundService(session)
 
-    return service.get_fund_snapshot(code)
+    try:
+        return service.get_fund_snapshot(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-star-rating-fund-asc/{code}",
             summary="Get fund star rating fund ascending",
             description="Retrieve fund star rating fund ascending from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund star rating fund ascending returned by Morningstar"
+            response_description="Fund star rating fund ascending returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_star_rating_fund_asc(
     code: str,
@@ -1067,13 +1240,17 @@ async def get_fund_star_rating_fund_asc(
 ):
     service = FundService(session)
 
-    return service.get_fund_star_rating_fund_asc(code)
+    try:
+        return service.get_fund_star_rating_fund_asc(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-star-rating-fund-desc/{code}",
             summary="Get fund star rating fund descending",
             description="Retrieve fund star rating fund descending from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund star rating fund descending returned by Morningstar"
+            response_description="Fund star rating fund descending returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_star_rating_fund_desc(
     code: str,
@@ -1081,13 +1258,17 @@ async def get_fund_star_rating_fund_desc(
 ):
     service = FundService(session)
 
-    return service.get_fund_star_rating_fund_desc(code)
+    try:
+        return service.get_fund_star_rating_fund_desc(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-strategy-preview/{code}",
             summary="Get fund strategy preview",
             description="Retrieve fund strategy preview from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund strategy preview returned by Morningstar"
+            response_description="Fund strategy preview returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_strategy_preview(
     code: str,
@@ -1095,13 +1276,17 @@ async def get_fund_strategy_preview(
 ):
     service = FundService(session)
 
-    return service.get_fund_strategy_preview(code)
+    try:
+        return service.get_fund_strategy_preview(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-sustainability/{code}",
             summary="Get fund sustainability",
             description="Retrieve fund sustainability from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund sustainability returned by Morningstar"
+            response_description="Fund sustainability returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_sustainability(
     code: str,
@@ -1109,13 +1294,17 @@ async def get_fund_sustainability(
 ):
     service = FundService(session)
 
-    return service.get_fund_sustainability(code)
+    try:
+        return service.get_fund_sustainability(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-taxes/{code}",
             summary="Get fund taxes",
             description="Retrieve fund taxes from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund taxes returned by Morningstar"
+            response_description="Fund taxes returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_taxes(
     code: str,
@@ -1123,13 +1312,17 @@ async def get_fund_taxes(
 ):
     service = FundService(session)
 
-    return service.get_fund_taxes(code)
+    try:
+        return service.get_fund_taxes(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
 
 @router.get("/fund-trailing-return/{code}",
             summary="Get fund trailing return",
             description="Retrieve fund trailing return from Morningstar using the fund code.",
             tags=["Funds"],
-            response_description="Fund trailing return returned by Morningstar"
+            response_description="Fund trailing return returned by Morningstar",
+            responses=response_405
             )
 async def get_fund_trailing_return(
     code: str,
@@ -1137,4 +1330,7 @@ async def get_fund_trailing_return(
 ):
     service = FundService(session)
 
-    return service.get_fund_trailing_return(code)
+    try:
+        return service.get_fund_trailing_return(code)
+    except Exception as e:
+        raise HTTPException(status_code=405, detail=str(e))
