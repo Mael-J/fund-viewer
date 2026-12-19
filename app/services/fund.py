@@ -257,14 +257,6 @@ class FundService:
 
         return fund.historicalRating()
     
-    def get_fund_holdings(self, fund_name: str):
-        """Get the holdings of the fund."""
-        fund = ms.Funds(
-            fund_name,
-            session=self.session
-        )
-
-        return fund.holdings()
 
     def get_fund_investment_fee(self, fund_name: str):
         """Get the investment fee of the fund."""
